@@ -8,5 +8,17 @@ export const rolandGarrosTheme = createTheme({
             dark: "#67370d",
             contrastText: "#ffffff",
         }
+    },
+    typography: {
+        fontFamily: "'Montserrat', sans-serif",
+    },
+    components: {
+        MuiButton: {
+            styleOverrides: {
+                root: {
+                    borderRadius: 0,
+                }
+            }
+        }
     }
 });

@@ -1,19 +1,14 @@
-import MuiButton from '@mui/material/Button';
-import type { ButtonProps as MuiButtonProps } from '@mui/material/Button';
-import { styled } from '@mui/material/styles';
+import {type ButtonProps as MuiButtonProps} from '@mui/material/Button';
+import {StyledButton} from "src/components/Button.style";
 
-const StyledButton = styled(MuiButton)({
-  padding: '12px 24px',
-});
+type ButtonBaseProps = Omit<MuiButtonProps, "disableRipple">;
 
-export interface ButtonProps extends MuiButtonProps {
-  // Add your custom props here
+export interface ButtonProps extends ButtonBaseProps {
+    borderRadius?: number;
 }
 
-export const Button = ({ children, ...props }: ButtonProps) => {
-  return (
-    <StyledButton {...props}>
-      {children}
-    </StyledButton>
-  );
+export const Button = ({...props}: ButtonProps) => {
+    return (
+        <StyledButton {...props} borderRadius={props.borderRadius}/>
+    );
 };
